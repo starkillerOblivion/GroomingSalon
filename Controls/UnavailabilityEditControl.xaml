@@ -1,0 +1,45 @@
+﻿<UserControl x:Class="GroomingSalon.Controls.UnavailabilityEditControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:GroomingSalon.Controls"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800" Background="{StaticResource LightBgBrush}">
+    <Border Background="{StaticResource WhiteBrush}" CornerRadius="8" Margin="10" Padding="15">
+        <StackPanel>
+            <TextBlock Text="Добавление нерабочего дня" FontSize="18" FontWeight="SemiBold" 
+                       Foreground="{StaticResource PrimaryBrush}" Margin="0,0,0,15" HorizontalAlignment="Center"/>
+
+            <Grid Margin="0,0,0,15">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Дата:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Margin="0,5,10,5"/>
+                <DatePicker x:Name="dpDate" Grid.Row="0" Grid.Column="1" SelectedDate="{x:Static sys:DateTime.Today}" />
+
+                <TextBlock Text="Тип:" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Margin="0,15,10,5"/>
+                <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,5">
+                    <CheckBox x:Name="chkWholeDay" Content="Весь день" 
+                              Checked="ChkWholeDay_CheckedChanged" 
+                              Unchecked="ChkWholeDay_CheckedChanged" Margin="0,0,0,10"/>
+                    <StackPanel x:Name="spTimeRange" Orientation="Horizontal" IsEnabled="False">
+                        <TextBlock Text="С" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <TextBox x:Name="tbStartTime" Text="09:00" Width="50" TextAlignment="Center"/>
+                        <TextBlock Text="По" VerticalAlignment="Center" Margin="10,0,5,0"/>
+                        <TextBox x:Name="tbEndTime" Text="18:00" Width="50" TextAlignment="Center"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+
+            <Button Content="Сохранить" Click="BtnSave_Click" Width="100" HorizontalAlignment="Center"/>
+        </StackPanel>
+    </Border>
+</UserControl>

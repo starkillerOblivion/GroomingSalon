@@ -1,0 +1,53 @@
+﻿<Page x:Class="GroomingSalon.Pages.PetsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:GroomingSalon.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Питомцы">
+    <ScrollViewer>
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <TextBlock Text="Питомцы" Style="{StaticResource PageTitleStyle}" Grid.Row="0"/>
+
+            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="15" Grid.Row="1" Margin="0,0,0,15">
+                <StackPanel>
+                    <TextBlock Text="Фильтр и действия" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                    <StackPanel Orientation="Horizontal">
+                        <ComboBox x:Name="cmbClientFilter" Width="200" SelectionChanged="CmbClientFilter_SelectionChanged" 
+                          DisplayMemberPath="FullName" SelectedValuePath="Id"/>
+                        <ComboBox x:Name="cmbAnimalTypeFilter" Width="120" Margin="10,0,0,0" Height="29.29"
+                          SelectionChanged="CmbAnimalTypeFilter_SelectionChanged">
+                            <ComboBoxItem Content="Все типы" IsSelected="True"/>
+                            <ComboBoxItem Content="Собака"/>
+                            <ComboBoxItem Content="Кошка"/>
+                            <ComboBoxItem Content="Кролик"/>
+                            <ComboBoxItem Content="Другое"/>
+                        </ComboBox>
+                        <TextBox x:Name="tbSearch" Width="200" Tag="Поиск по кличке" Margin="10,0,0,0" TextChanged="TbSearch_TextChanged"/>
+                        <Button x:Name="btnAdd" Content="➕ Добавить" Margin="10,0,0,0" Height="29.29" Click="BtnAdd_Click"/>
+                        <Button x:Name="btnEdit" Content="✏️ Редактировать" Click="BtnEdit_Click"/>
+                        <Button x:Name="btnDelete" Content="🗑️ Удалить" Click="BtnDelete_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <DataGrid x:Name="dgPets" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True" SelectedValuePath="Id" 
+                  VerticalScrollBarVisibility="Auto" MaxHeight="400">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Кличка" Binding="{Binding Name}" Width="Auto"/>
+                    <DataGridTextColumn Header="Тип" Binding="{Binding AnimalType}" Width="Auto"/>
+                    <DataGridTextColumn Header="Порода" Binding="{Binding Breed}" Width="Auto"/>
+                    <DataGridTextColumn Header="Особые приметы" Binding="{Binding SpecialMarks}" Width="Auto"/>
+                    <DataGridTextColumn Header="Владелец" Binding="{Binding OwnerName}" Width="Auto"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </ScrollViewer>
+</Page>

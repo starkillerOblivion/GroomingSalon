@@ -1,0 +1,142 @@
+﻿<Page x:Class="GroomingSalon.Pages.AppointmentPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:GroomingSalon.Pages"
+      xmlns:con="clr-namespace:GroomingSalon.Converters"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Запись клиента">
+    <Page.Resources>
+        <con:StatusToButtonsVisibilityConverter x:Key="StatusToButtonsVisibility"/>
+    </Page.Resources>
+    <ScrollViewer>
+
+        <StackPanel Margin="30">
+            <TextBlock Text="Новая запись" Style="{StaticResource PageTitleStyle}"/>
+
+            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="15" Margin="0,0,0,15">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="120"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Клиент:" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                    <ComboBox x:Name="cmbClients" Grid.Column="1" DisplayMemberPath="FullName" SelectedValuePath="Id" SelectionChanged="CmbClients_SelectionChanged" Margin="5,0,10,0"/>
+                    <Button Content="➕ Новый клиент" Grid.Column="2" Name="BtnNewClient" Click="BtnNewClient_Click" Padding="8,4"/>
+                </Grid>
+            </Border>
+
+            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="15" Margin="0,0,0,15">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="120"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Питомец:" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                    <ComboBox x:Name="cmbPets" Grid.Column="1" DisplayMemberPath="Name" SelectedValuePath="Id" Margin="5,0,10,0"/>
+                    <Button x:Name="BtnNewPet" Content="➕ Новый питомец" Grid.Column="2" Click="BtnNewPet_Click" Padding="8,4"/>
+                </Grid>
+            </Border>
+
+            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="15" Margin="0,0,0,15">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="120"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Услуга:" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                    <ComboBox x:Name="cmbServices" Grid.Column="1" DisplayMemberPath="Name" SelectedValuePath="Id" SelectionChanged="CmbServices_SelectionChanged" Margin="5,0,0,0"/>
+                    <TextBlock x:Name="tbPriceDuration" Grid.Row="1" Grid.Column="1" Margin="5,8,0,0" FontSize="12" Foreground="{StaticResource PrimaryBrush}"/>
+                </Grid>
+            </Border>
+
+            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="15" Margin="0,0,0,15">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="120"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Мастер:" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                    <ComboBox x:Name="cmbMasters" Grid.Column="1" DisplayMemberPath="FullName" SelectedValuePath="Id" SelectionChanged="CmbMasters_SelectionChanged" Margin="5,0,0,0"/>
+                </Grid>
+            </Border>
+
+            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="15" Margin="0,0,0,15">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="120"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Дата и время:" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                    <DatePicker x:Name="dpDate" Grid.Column="1" Width="150" SelectedDateChanged="DpDate_SelectedDateChanged"/>
+                    <ComboBox x:Name="cmbTime" Grid.Column="2" Width="100" IsEnabled="False" Margin="10,0,0,0"/>
+                </Grid>
+            </Border>
+
+            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="15" Margin="0,0,0,15">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Примечание:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <TextBox x:Name="tbNotes" Grid.Row="1" Height="80" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                </Grid>
+            </Border>
+
+            <Button Content="📝 Записать" Click="BtnSave_Click" Width="180" Height="40" FontSize="14" Margin="0,10,0,20"/>
+            <Border x:Name="borderMyAppointments" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="15" Margin="0,15,0,15" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="Мои записи" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                    <DataGrid x:Name="dgMyAppointments" AutoGenerateColumns="False" Height="250">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Дата и время" Binding="{Binding StartTime, StringFormat='dd.MM.yyyy HH:mm'}" Width="140"/>
+                            <DataGridTextColumn Header="Услуга" Binding="{Binding ServiceName}" Width="350"/>
+                            <DataGridTextColumn Header="Мастер" Binding="{Binding MasterName}" Width="150"/>
+                            <DataGridTextColumn Header="Статус" Binding="{Binding StatusName}" Width="100"/>
+                            <DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat='{}{0:N0} руб'}" Width="100"/>
+                            <DataGridTemplateColumn Header="Действия" Width="Auto">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button Content="❌ Отменить" Tag="{Binding Id}" Click="CancelAppointment_Click" 
+                                Padding="5,2" Margin="0,0,5,0" Height="22"/>
+                                            <Button Content="🔄 Перенести" Tag="{Binding Id}" Click="RescheduleAppointment_Click" 
+                                Padding="5,2" Width="auto"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="15" Margin="0,0,0,15">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Занятость мастера на выбранную дату" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                    <DataGrid x:Name="dgBusySlots" Grid.Row="1" AutoGenerateColumns="False" Height="200" Margin="0,0,0,0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Время" Binding="{Binding StartTime, StringFormat='HH:mm'}" Width="80"/>
+                            <DataGridTextColumn Header="Клиент" Binding="{Binding ClientFullName}" Width="*"/>
+                            <DataGridTextColumn Header="Питомец" Binding="{Binding PetName}" Width="*"/>
+                            <DataGridTextColumn Header="Услуга" Binding="{Binding ServiceName}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

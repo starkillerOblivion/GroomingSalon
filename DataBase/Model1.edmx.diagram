@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="3869ab5ff37343ff8bf374e9c56729c3" Name="Diagram1">
+        <EntityTypeShape EntityType="GroomingSalonDBModel.Appointments" Width="1.5" PointX="9.75" PointY="8.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="GroomingSalonDBModel.AppointmentStatuses" Width="1.5" PointX="7.5" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="GroomingSalonDBModel.Clients" Width="1.5" PointX="5.25" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="GroomingSalonDBModel.Masters" Width="1.5" PointX="5.25" PointY="13.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="GroomingSalonDBModel.MasterUnavailability" Width="1.5" PointX="7.5" PointY="12.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="GroomingSalonDBModel.MasterWorkSchedules" Width="1.5" PointX="7.5" PointY="15.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="GroomingSalonDBModel.Pets" Width="1.5" PointX="7.5" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="GroomingSalonDBModel.Roles" Width="1.5" PointX="0.75" PointY="7.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="GroomingSalonDBModel.Services" Width="1.5" PointX="7.5" PointY="2.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="GroomingSalonDBModel.sysdiagrams" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="GroomingSalonDBModel.Users" Width="1.5" PointX="3" PointY="6.875" IsExpanded="true" />
+        <AssociationConnector Association="GroomingSalonDBModel.FK__Appointme__Clien__52593CB8" ManuallyRouted="false" />
+        <AssociationConnector Association="GroomingSalonDBModel.FK__Appointme__Maste__5441852A" ManuallyRouted="false" />
+        <AssociationConnector Association="GroomingSalonDBModel.FK__Appointme__PetId__534D60F1" ManuallyRouted="false" />
+        <AssociationConnector Association="GroomingSalonDBModel.FK__Appointme__Servi__5535A963" ManuallyRouted="false" />
+        <AssociationConnector Association="GroomingSalonDBModel.FK__Appointme__Statu__5629CD9C" ManuallyRouted="false" />
+        <AssociationConnector Association="GroomingSalonDBModel.FK__Pets__ClientId__412EB0B6" ManuallyRouted="false" />
+        <AssociationConnector Association="GroomingSalonDBModel.FK_Clients_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="GroomingSalonDBModel.FK__MasterUna__Maste__5DCAEF64" ManuallyRouted="false" />
+        <AssociationConnector Association="GroomingSalonDBModel.FK__MasterWor__Maste__5AEE82B9" ManuallyRouted="false" />
+        <AssociationConnector Association="GroomingSalonDBModel.FK__Users__MasterId__4AB81AF0" ManuallyRouted="false" />
+        <AssociationConnector Association="GroomingSalonDBModel.FK_Masters_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="GroomingSalonDBModel.UserRoles" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
